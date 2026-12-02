@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case board · Digital Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="clues">
+<header class="top">
+  <div class="brand">Digital Detective<small>Crime Case Solver</small></div>
+  <nav>
+    <a href="index.html" class="on">Case board</a>
+    <a href="network.html" class="">Suspect network</a>
+    <a href="log.html" class="">Investigation log</a>
+  </nav>
+</header>
+<main>
+<h1>Case board</h1>
+<p class="lead">Record clues as they are found, then send them to the lab in the order they arrived.</p>
+<div class="grid">
+  <section class="panel">
+    <h2>Clue chain</h2>
+    <form id="clueForm" class="stack">
+      <input id="clueTitle" placeholder="Clue title, e.g. Torn letter" required>
+      <textarea id="clueDetail" rows="2" placeholder="What was found, and where?"></textarea>
+      <select id="clueType"><option>Physical</option><option>Digital</option><option>Witness</option><option>Document</option></select>
+      <button class="btn">Add clue</button>
+    </form>
+    <ol id="clueList" class="chain"></ol>
+  </section>
+  <section class="panel">
+    <h2>Evidence queue</h2>
+    <form id="queueForm" class="row">
+      <select id="queueSelect"></select>
+      <button class="btn">Send to lab</button>
+    </form>
+    <ol id="queueList" class="chain"></ol>
+    <button id="processBtn" class="btn dark">Process next in line</button>
+    <p id="processed" class="note"></p>
+  </section>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspect network · Digital Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="network">
+<header class="top">
+  <div class="brand">Digital Detective<small>Crime Case Solver</small></div>
+  <nav>
+    <a href="index.html" class="">Case board</a>
+    <a href="network.html" class="on">Suspect network</a>
+    <a href="log.html" class="">Investigation log</a>
+  </nav>
+</header>
+<main>
+<h1>Suspect network</h1>
+<p class="lead">Map who is connected to whom, then trace the links outward from any person or place.</p>
+<div class="grid wide">
+  <section class="panel">
+    <h2>Add to the map</h2>
+    <form id="nodeForm" class="row">
+      <input id="nodeName" placeholder="Name or place" required>
+      <select id="nodeType"><option>Suspect</option><option>Witness</option><option>Location</option></select>
+      <button class="btn">Add</button>
+    </form>
+    <form id="edgeForm" class="stack">
+      <div class="row"><select id="edgeA"></select><select id="edgeB"></select></div>
+      <input id="edgeLabel" placeholder="How are they linked? e.g. seen together">
+      <button class="btn">Link them</button>
+    </form>
+    <h2>Trace connections</h2>
+    <div class="row"><select id="startNode"></select></div>
+    <div class="row">
+      <button id="bfsBtn" class="btn dark">Nearest first (BFS)</button>
+      <button id="dfsBtn" class="btn dark">Follow a trail (DFS)</button>
+    </div>
+    <p id="order" class="note"></p>
+  </section>
+  <section class="panel board"><svg id="graph" viewBox="0 0 600 440" role="img" aria-label="Suspect network graph"></svg></section>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

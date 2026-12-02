@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation log · Digital Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="log">
+<header class="top">
+  <div class="brand">Digital Detective<small>Crime Case Solver</small></div>
+  <nav>
+    <a href="index.html" class="">Case board</a>
+    <a href="network.html" class="">Suspect network</a>
+    <a href="log.html" class="on">Investigation log</a>
+  </nav>
+</header>
+<main>
+<h1>Investigation log</h1>
+<p class="lead">Every change is recorded. Undo steps back through them, latest first.</p>
+<div class="grid">
+  <section class="panel">
+    <h2>Case summary</h2>
+    <div id="stats" class="stats"></div>
+    <div class="row">
+      <button id="sampleBtn" class="btn">Load sample case</button>
+      <button id="resetBtn" class="btn ghost">Clear all data</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Action history</h2>
+    <button id="undoBtn" class="btn dark">Undo last action</button>
+    <ol id="historyList" class="chain"></ol>
+  </section>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
